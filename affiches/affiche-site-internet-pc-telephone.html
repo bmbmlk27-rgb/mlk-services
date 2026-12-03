@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;padding:30px;font-family:Inter}
+.sq{width:1080px;height:1080px;position:relative;overflow:hidden;background:#07090D;color:#fff}
+.mono{font-family:'JetBrains Mono',monospace}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.2px);background-size:28px 28px;mask-image:radial-gradient(ellipse at 75% 45%,#000 15%,transparent 70%)}
+.glow{position:absolute;border-radius:50%;filter:blur(140px)}
+.top{position:absolute;left:54px;right:54px;top:46px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;padding:7px 24px 7px 7px;border:1px solid rgba(255,255,255,.12);border-radius:99px;background:rgba(255,255,255,.04)}
+.brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff}
+.brand b{letter-spacing:.16em;font-size:20px;font-weight:800}
+.status{display:flex;align-items:center;gap:12px;font-size:19px;color:#7EE787;border:1px solid rgba(126,231,135,.35);background:rgba(126,231,135,.08);padding:11px 18px;border-radius:12px}
+.status i{width:10px;height:10px;border-radius:50%;background:#7EE787;box-shadow:0 0 12px #7EE787}
+
+/* LEFT TEXT */
+.left{position:absolute;left:54px;top:150px;width:470px;z-index:4}
+.cmt{color:#6E7681;font-size:19px}
+h1{font-weight:900;font-size:66px;line-height:1;letter-spacing:-.045em;margin-top:12px}
+h1 .o{color:#FF7A00}
+h1 .cur{display:inline-block;width:12px;height:54px;background:#FF7A00;vertical-align:-5px;margin-left:6px}
+.lead{font-size:20px;color:#B4BAC4;line-height:1.45;margin-top:18px}
+.feat{list-style:none;margin-top:22px;display:grid;gap:12px}
+.feat li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700}
+.feat li i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;color:#FF7A00;background:rgba(255,122,0,.12);border:1px solid rgba(255,122,0,.3)}
+.feat li span{font-weight:500;color:#8B949E;font-size:18px;margin-left:-4px}
+.price{margin-top:24px;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,rgba(255,122,0,.16),rgba(255,122,0,.04));border:1px solid rgba(255,122,0,.4)}
+.price b{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}
+.price b i{color:#FF7A00}
+.price p{font-size:17px;color:#C9CED6;line-height:1.4;margin-top:6px}
+
+/* LAPTOP */
+.laptop{position:absolute;left:600px;top:200px;width:600px;z-index:2}
+.lid{background:#1B1F26;border:2px solid #343A45;border-radius:22px 22px 6px 6px;padding:14px 14px 18px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(255,122,0,.08)}
+.cam{width:8px;height:8px;border-radius:50%;background:#0B0D11;margin:-6px auto 6px}
+.scr{height:352px;border-radius:6px;background:#0D1117;overflow:hidden;display:flex;flex-direction:column}
+.tb{height:28px;background:#161B22;display:flex;align-items:center;gap:7px;padding:0 10px;border-bottom:1px solid #262C36}
+.tb span{width:9px;height:9px;border-radius:50%}
+.tb .tab{margin-left:10px;font-size:11px;color:#C9D1D9;background:#0D1117;padding:6px 10px;border-radius:6px 6px 0 0;margin-bottom:-7px}
+.tb .tab i{color:#E34F26;margin-right:5px}
+.tb .tab.off{background:none;color:#6E7681;margin-left:0}
+.ed{flex:1;display:flex}
+.side{width:118px;background:#0B0F14;border-right:1px solid #1E242D;padding:10px 8px;font-size:10.5px;color:#8B949E;line-height:2}
+.side .d{color:#C9D1D9}.side i{width:14px;font-size:9px}
+.side .act{background:#1F2630;color:#fff;border-radius:4px;padding:0 4px;margin:0 -4px}
+pre{flex:1;font-family:'JetBrains Mono';font-size:12.6px;line-height:1.66;padding:10px 12px;color:#C9D1D9}
+.ln{color:#3D444D;display:inline-block;width:22px}
+.k{color:#FF7B72}.v{color:#79C0FF}.s{color:#A5D6FF}.p{color:#D2A8FF}.b{color:#FFA657}.c{color:#6E7681}.g{color:#7EE787}.t{color:#7EE787}
+.term{height:62px;background:#0A0D12;border-top:1px solid #262C36;font-family:'JetBrains Mono';font-size:11.5px;padding:8px 12px;color:#8B949E;line-height:1.6}
+.base{height:20px;margin:0 -44px;background:linear-gradient(180deg,#4A505C,#262A31);border-radius:2px 2px 18px 18px;position:relative}
+.base:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:110px;height:8px;background:#1B1F26;border-radius:0 0 10px 10px}
+
+/* PHONE */
+.phone{position:absolute;left:556px;top:404px;width:214px;height:436px;border-radius:38px;background:#000;border:7px solid #2B303A;box-shadow:0 0 0 2px #444B57,0 40px 80px rgba(0,0,0,.8);overflow:hidden;z-index:6}
+.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:64px;height:20px;border-radius:12px;background:#000;z-index:3}
+.ws{position:absolute;inset:0;background:#FAFAF7;color:#111;padding:36px 12px 0;font-family:Inter}
+.wnav{display:flex;justify-content:space-between;align-items:center}
+.wnav b{font-weight:900;font-size:13px;letter-spacing:-.02em}.wnav b em{color:#FF7A00;font-style:normal}
+.wnav i{font-size:13px}
+.whero{margin-top:10px;height:112px;border-radius:14px;background:linear-gradient(135deg,#FF7A00,#FF4D6D 55%,#7C3AED);position:relative;overflow:hidden;padding:12px;color:#fff}
+.whero small{font-size:8px;font-weight:700;letter-spacing:.1em;opacity:.9}
+.whero h4{font-size:17px;font-weight:900;line-height:1.05;margin-top:4px;letter-spacing:-.03em}
+.whero:after{content:"";position:absolute;right:-20px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.2)}
+.wbtn{display:inline-block;margin-top:10px;background:#111;color:#fff;font-size:9.5px;font-weight:800;padding:7px 12px;border-radius:8px}
+.wbtn.o{background:#FF7A00}
+.wh2{font-size:12px;font-weight:800;margin:12px 0 7px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wcard{border-radius:10px;background:#fff;border:1px solid #ECECEC;padding:6px}
+.wcard .im{height:46px;border-radius:7px;background:linear-gradient(135deg,#FFE3CC,#FFD0D8)}
+.wcard:nth-child(2) .im{background:linear-gradient(135deg,#DDE7FF,#E9DDFF)}
+.wcard:nth-child(3) .im{background:linear-gradient(135deg,#D9F5E4,#DDF3FF)}
+.wcard:nth-child(4) .im{background:linear-gradient(135deg,#FFF0C2,#FFE0CC)}
+.wcard b{display:block;font-size:8.5px;margin-top:5px}.wcard span{font-size:8.5px;color:#FF7A00;font-weight:800}
+.wa{position:absolute;right:10px;bottom:12px;width:36px;height:36px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 14px rgba(37,211,102,.5)}
+
+/* floating badge */
+.badge{position:absolute;z-index:7;display:flex;align-items:center;gap:11px;background:rgba(22,27,34,.92);border:1px solid #343A45;border-radius:15px;padding:10px 16px 10px 10px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.badge .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.badge b{font-size:17px;display:block}.badge small{color:#8B949E;font-size:12.5px;font-family:'JetBrains Mono'}
+
+/* bottom */
+.svc{position:absolute;left:54px;right:54px;top:860px;display:flex;justify-content:space-between;z-index:5}
+.svc span{font-family:'JetBrains Mono';font-weight:700;font-size:16.5px;padding:10px 13px;border-radius:10px;background:#0D1117;border:1px solid #2A313C;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.svc span i{color:#FF7A00}
+.cta{position:absolute;left:54px;right:54px;bottom:42px;height:104px;border-radius:22px;background:#fff;color:#07090D;display:flex;align-items:center;gap:20px;padding:0 16px 0 30px;z-index:5}
+.cta>i{font-size:58px;color:#25D366}
+.cta small{display:block;font-size:17px;font-weight:700;color:#55555F;letter-spacing:.04em;font-family:'JetBrains Mono'}
+.cta b{font-size:44px;font-weight:900;letter-spacing:-.02em}
+.cta .go{margin-left:auto;background:#07090D;color:#fff;border-radius:16px;padding:20px 22px;font-weight:800;font-size:20px}
+.cta .go i{color:#FF7A00;margin-left:8px}
+</style></head><body>
+<section class="sq" id="web">
+<div class="glow" style="width:620px;height:620px;right:-200px;top:80px;background:#FF7A00;opacity:.2"></div>
+<div class="glow" style="width:480px;height:480px;left:-220px;top:500px;background:#3B82F6;opacity:.14"></div>
+<div class="dots"></div>
+
+<div class="top"><div class="brand"><img src="logo1.jpg"><b>MLK SERVICES</b></div><div class="status mono"><i></i>Disponible pour vos projets</div></div>
+
+<div class="left">
+  <div class="cmt mono">// Développeur web</div>
+  <h1>Je code votre <span class="o">site internet.</span><span class="cur"></span></h1>
+  <p class="lead">Un site professionnel qui inspire confiance et attire de nouveaux clients, même pendant que vous dormez.</p>
+  <ul class="feat">
+    <li><i class="fa-solid fa-bolt"></i>Rapide <span>· s'ouvre en un instant</span></li>
+    <li><i class="fa-solid fa-shield-halved"></i>Fiable <span>· sécurisé</span></li>
+    <li><i class="fa-solid fa-mobile-screen"></i>Adapté au mobile</li>
+    <li><i class="fa-solid fa-palette"></i>Design moderne <span>· à votre image</span></li>
+    <li><i class="fa-solid fa-magnifying-glass"></i>Visible sur Google</li>
+  </ul>
+  <div class="price"><b><i class="fa-solid fa-tag"></i>Prix selon votre demande</b><p>Le tarif dépend du type de site, du nombre de pages et des options. <strong style="color:#fff">Devis gratuit</strong>, sans engagement.</p></div>
+</div>
+
+<!-- LAPTOP -->
+<div class="laptop">
+  <div class="lid"><div class="cam"></div>
+    <div class="scr">
+      <div class="tb"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span><div class="tab mono"><i class="fa-brands fa-html5"></i>index.html</div><div class="tab off mono">style.css</div><div class="tab off mono">app.js</div></div>
+      <div class="ed">
+        <div class="side mono">
+          <div class="d"><i class="fa-solid fa-chevron-down"></i>MON-SITE</div>
+          <div>&nbsp;&nbsp;<i class="fa-solid fa-folder" style="color:#79C0FF"></i>images</div>
+          <div class="act">&nbsp;&nbsp;<i class="fa-brands fa-html5" style="color:#E34F26"></i>index.html</div>
+          <div>&nbsp;&nbsp;<i class="fa-brands fa-css3-alt" style="color:#2965F1"></i>style.css</div>
+          <div>&nbsp;&nbsp;<i class="fa-brands fa-js" style="color:#F7DF1E"></i>app.js</div>
+          <div>&nbsp;&nbsp;<i class="fa-solid fa-file" style="color:#8B949E"></i>contact.html</div>
+          <div>&nbsp;&nbsp;<i class="fa-solid fa-file" style="color:#8B949E"></i>boutique.html</div>
+        </div>
+<pre><span class="ln">1</span><span class="c">&lt;!-- Votre site par MLK Services --&gt;</span>
+<span class="ln">2</span>&lt;<span class="t">header</span> <span class="p">class</span>=<span class="s">"nav"</span>&gt;
+<span class="ln">3</span>  &lt;<span class="t">h1</span>&gt;Votre Entreprise&lt;/<span class="t">h1</span>&gt;
+<span class="ln">4</span>&lt;/<span class="t">header</span>&gt;
+<span class="ln">5</span>&lt;<span class="t">section</span> <span class="p">class</span>=<span class="s">"hero"</span>&gt;
+<span class="ln">6</span>  &lt;<span class="t">h2</span>&gt;Vos produits en ligne&lt;/<span class="t">h2</span>&gt;
+<span class="ln">7</span>  &lt;<span class="t">a</span> <span class="p">href</span>=<span class="s">"wa.me/225..."</span>&gt;
+<span class="ln">8</span>    Commander
+<span class="ln">9</span>  &lt;/<span class="t">a</span>&gt;
+<span class="ln">10</span>&lt;/<span class="t">section</span>&gt;
+<span class="ln">11</span>&lt;<span class="t">script</span>&gt;
+<span class="ln">12</span>  <span class="v">site</span>.<span class="v">deploy</span>({ <span class="p">mobile</span>: <span class="b">true</span> });
+<span class="ln">13</span>&lt;/<span class="t">script</span>&gt;</pre>
+      </div>
+      <div class="term"><span class="g">➜</span> <span style="color:#79C0FF">mon-site</span> npm run deploy<br><span class="g">✓</span> Site en ligne · <span style="color:#C9D1D9">https://votresite.com</span></div>
+    </div>
+  </div>
+  <div class="base"></div>
+</div>
+
+<!-- PHONE -->
+<div class="phone"><div class="isl"></div>
+  <div class="ws">
+    <div class="wnav"><b>Votre<em>Entreprise</em></b><i class="fa-solid fa-bars"></i></div>
+    <div class="whero"><small>NOUVEAU</small><h4>Vos produits<br>en ligne 24h/24</h4><div class="wbtn">Commander</div></div>
+    <div class="wh2">Nos produits</div>
+    <div class="wgrid">
+      <div class="wcard"><div class="im"></div><b>Produit 1</b><span>Voir</span></div>
+      <div class="wcard"><div class="im"></div><b>Produit 2</b><span>Voir</span></div>
+      <div class="wcard"><div class="im"></div><b>Produit 3</b><span>Voir</span></div>
+      <div class="wcard"><div class="im"></div><b>Produit 4</b><span>Voir</span></div>
+    </div>
+    <div class="wa"><i class="fa-brands fa-whatsapp"></i></div>
+  </div>
+</div>
+
+<div class="badge" style="left:830px;top:630px"><div class="ic" style="background:rgba(126,231,135,.13);color:#7EE787"><i class="fa-solid fa-check"></i></div><div><b>Site en ligne</b><small>votresite.com</small></div></div>
+<div class="badge" style="left:800px;top:740px"><div class="ic" style="background:rgba(255,122,0,.14);color:#FF7A00"><i class="fa-solid fa-gauge-high"></i></div><div><b>Ultra rapide</b><small>100% mobile</small></div></div>
+
+<div class="svc">
+  <span><i class="fa-solid fa-store"></i>Vitrine</span>
+  <span><i class="fa-solid fa-cart-shopping"></i>E-commerce</span>
+  <span><i class="fa-solid fa-bullseye"></i>Landing page</span>
+  <span><i class="fa-solid fa-briefcase"></i>Portfolio</span>
+  <span><i class="fa-solid fa-rotate"></i>Refonte</span>
+  <span><i class="fa-solid fa-gears"></i>Sur mesure</span>
+</div>
+
+<div class="cta"><i class="fa-brands fa-whatsapp"></i><div><small>&gt; DEVIS GRATUIT SUR WHATSAPP</small><b>+225 07 87 91 30 32</b></div><div class="go">Écrivez-moi<i class="fa-solid fa-arrow-right"></i></div></div>
+</section>
+</body></html>
