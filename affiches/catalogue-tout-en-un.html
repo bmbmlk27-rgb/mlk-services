@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;padding:30px;font-family:Inter}
+.sq{width:1080px;height:1080px;position:relative;overflow:hidden;background:#09090B;color:#fff;padding:48px 56px}
+.glow{position:absolute;border-radius:50%;filter:blur(150px);opacity:.3}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 20%,#000 10%,transparent 70%)}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;padding:7px 24px 7px 7px;border:1px solid rgba(255,255,255,.12);border-radius:99px;background:rgba(255,255,255,.05)}
+.brand img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff}
+.brand b{font-family:'Space Grotesk';letter-spacing:.16em;font-size:21px}
+.tt{display:flex;align-items:center;gap:12px;background:#fff;color:#000;border-radius:20px;padding:12px 22px;font-weight:800;font-size:24px}
+.tt i{font-size:28px}
+h1{position:relative;font-weight:900;font-size:82px;line-height:.98;letter-spacing:-.045em;margin-top:34px;text-align:center}
+h1 span{background:linear-gradient(90deg,#25F4EE,#FE2C55);-webkit-background-clip:text;color:transparent}
+.sub{position:relative;text-align:center;color:#B9B9C0;font-size:26px;font-weight:600;margin-top:14px}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.t{--c:#fff;border-radius:26px;padding:34px 20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);text-align:center;position:relative}
+.t .ic{width:82px;height:82px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font-size:38px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.t h3{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.t p{font-size:19px;color:#A9A9B2;margin-top:8px;font-weight:500;line-height:1.3}
+.t.pack{background:linear-gradient(160deg,rgba(255,176,32,.18),rgba(255,176,32,.04));}
+.t .n{position:absolute;top:14px;left:16px;font-family:'Space Grotesk';font-weight:700;font-size:17px;color:#55555f}
+.cta{position:absolute;left:56px;right:56px;bottom:48px;height:118px;border-radius:30px;background:#fff;color:#09090B;display:flex;align-items:center;gap:24px;padding:0 20px 0 36px}
+.cta>i{font-size:66px;color:#25D366}
+.cta small{display:block;font-size:21px;font-weight:700;color:#55555F;text-transform:uppercase;letter-spacing:.05em}
+.cta b{font-size:48px;font-weight:900;letter-spacing:-.02em}
+.cta .go{margin-left:auto;background:#09090B;color:#fff;border-radius:22px;padding:22px 28px;font-weight:800;font-size:24px}
+</style></head><body>
+<section class="sq" id="all">
+<div class="glow" style="width:600px;height:600px;left:-200px;top:-200px;background:#25F4EE"></div>
+<div class="glow" style="width:600px;height:600px;right:-200px;top:-150px;background:#FE2C55;opacity:.25"></div>
+<div class="grid"></div>
+<div class="top"><div class="brand"><img src="logo1.jpg"><b>MLK SERVICES</b></div><div class="tt"><i class="fa-brands fa-tiktok"></i>TikTok</div></div>
+<h1>Boostez votre <span>TikTok</span></h1>
+<div class="sub">Création · Monétisation · Vues · Likes · Abonnés</div>
+<div class="tiles">
+ <div class="t" style="--c:#25F4EE"><span class="n">01</span><div class="ic"><i class="fa-solid fa-user-plus"></i></div><h3>Création<br>de compte</h3><p>Compte pro prêt à publier</p></div>
+ <div class="t" style="--c:#22C55E"><span class="n">02</span><div class="ic"><i class="fa-solid fa-sack-dollar"></i></div><h3>Monétisation<br>du compte</h3><p>On vous guide pour gagner</p></div>
+ <div class="t" style="--c:#25F4EE"><span class="n">03</span><div class="ic"><i class="fa-solid fa-eye"></i></div><h3>Boost<br>Vues</h3><p>Plus de vues sur vos vidéos</p></div>
+ <div class="t" style="--c:#FE2C55"><span class="n">04</span><div class="ic"><i class="fa-solid fa-heart"></i></div><h3>Boost<br>Likes</h3><p>Plus de J'aime, plus d'impact</p></div>
+ <div class="t" style="--c:#FFFFFF"><span class="n">05</span><div class="ic"><i class="fa-solid fa-users"></i></div><h3>Boost<br>Abonnés</h3><p>Une communauté qui grandit</p></div>
+ <div class="t pack" style="--c:#FFB020"><span class="n">06</span><div class="ic"><i class="fa-solid fa-crown"></i></div><h3>Pack<br>Complet</h3><p>Tous les services réunis</p></div>
+</div>
+<div class="cta"><i class="fa-brands fa-whatsapp"></i><div><small>Commandez sur WhatsApp</small><b>+225 07 87 91 30 32</b></div><div class="go">Écrivez-nous</div></div>
+</section>
+</body></html>
