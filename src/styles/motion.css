@@ -1,0 +1,191 @@
+/* ===== MOTION DESIGN ===== */
+
+/* ---------- Ruban de texte ---------- */
+.mq {
+  position: relative;
+  padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mq__row { display: flex; }
+.mq__inner {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+.mq__word {
+  font-family: var(--font-secondary);
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+}
+.mq__word--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-muted);
+}
+.mq__star {
+  flex-shrink: 0;
+  width: clamp(1rem, 2.4vw, 1.8rem);
+  aspect-ratio: 1;
+  background: var(--text);
+  /* étoile à quatre branches */
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: mqSpin 6s linear infinite;
+}
+@keyframes mqSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Boutons : texte qui roule ---------- */
+.has-roll .roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.has-roll .roll__a,
+.has-roll .roll__b {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.55s var(--ease-out);
+}
+.has-roll .roll__b { transform: translateY(110%); }
+.has-roll:hover .roll__a { transform: translateY(-110%); }
+.has-roll:hover .roll__b { transform: none; }
+/* La flèche part en diagonale, comme un lien qu'on lance */
+.has-roll:hover .roll__b .fa-arrow-right { animation: rollArrow 0.55s var(--ease-out); }
+@keyframes rollArrow { from { transform: translate(-6px, 6px); opacity: 0; } }
+
+/* ---------- Numéros de section ---------- */
+.kicker {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.75rem;
+}
+.kicker__num {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+.kicker__line {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out) 0.15s;
+}
+.kicker.is-in .kicker__line { transform: none; }
+
+/* ---------- Accueil : entrée en scène ---------- */
+.hero__title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+.hero__title .line > span {
+  display: inline-block;
+  transform: translateY(105%) rotate(3deg);
+  transform-origin: left bottom;
+  animation: heroLine 1.1s var(--ease-out) forwards;
+}
+.hero__title .line:nth-child(1) > span { animation-delay: 0.15s; }
+.hero__title .line:nth-child(2) > span { animation-delay: 0.28s; }
+@keyframes heroLine { to { transform: none; } }
+
+.hero__subtitle { animation: heroFade 0.9s var(--ease-out) both; }
+.hero__tagline span {
+  animation: heroChip 0.8s var(--ease-out) both;
+}
+.hero__tagline span:nth-child(1) { animation-delay: 0.45s; }
+.hero__tagline span:nth-child(2) { animation-delay: 0.55s; }
+.hero__tagline span:nth-child(3) { animation-delay: 0.65s; }
+@keyframes heroFade { from { opacity: 0; transform: translateY(12px); } }
+@keyframes heroChip { from { opacity: 0; transform: translateY(14px) scale(0.9); } }
+
+/* Le portrait se dévoile de bas en haut, l'image se pose en dézoomant */
+.hero__visual { opacity: 1 !important; animation: none !important; }
+.hero__portrait {
+  clip-path: inset(100% 0 0 0 round 2rem);
+  animation: heroReveal 1.4s cubic-bezier(0.76, 0, 0.24, 1) 0.35s forwards;
+}
+.hero__portrait img {
+  scale: 1.35;
+  animation: heroZoom 1.9s var(--ease-out) 0.35s forwards;
+}
+@keyframes heroReveal { to { clip-path: inset(0 0 0 0 round 2rem); } }
+@keyframes heroZoom { to { scale: 1; } }
+.hero__badge { opacity: 0; }
+.motion-ready .hero__badge {
+  animation-name: heroBadgeIn, float;
+  animation-duration: 0.8s, 5.5s;
+  animation-timing-function: var(--ease-out), ease-in-out;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: forwards, none;
+}
+.motion-ready .hero__badge--web { animation-delay: 1.3s, 2.1s; }
+.motion-ready .hero__badge--social { animation-delay: 1.45s, 2.25s; }
+.motion-ready .hero__badge--custom { animation-delay: 1.6s, 2.4s; }
+@keyframes heroBadgeIn { from { opacity: 0; transform: translateY(16px) scale(0.85); } to { opacity: 1; transform: none; } }
+
+/* Pendant l'écran de chargement, l'accueil attend en coulisse */
+.intro-playing .hero *,
+.intro-playing .hero *::before {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Image « À propos » : rideau qui se lève ---------- */
+/* Le rideau est posé sur l'image : sur le cadre lui-même, il empêcherait de détecter son arrivée à l'écran */
+.reveal-ready [data-reveal="clip"] { opacity: 1; transform: none; }
+.reveal-ready [data-reveal="clip"] > img {
+  clip-path: inset(100% 0 0 0 round var(--radius-lg));
+  transition: clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1) var(--reveal-delay, 0ms), scale 1.8s var(--ease-out);
+}
+.reveal-ready [data-reveal="clip"]:not(.is-visible) > img { scale: 1.3; }
+.reveal-ready [data-reveal="clip"].is-visible > img { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+.about-visual { overflow: hidden; border-radius: var(--radius-lg); }
+.about-visual img { scale: 1.12; }
+
+/* ---------- Pied de page : le grand nom se resserre ---------- */
+.footer__wordmark {
+  --wm: 0;
+  letter-spacing: calc(0.12em - var(--wm) * 0.16em);
+  opacity: calc(0.2 + var(--wm) * 0.8);
+  translate: 0 calc((1 - var(--wm)) * 40px);
+}
+
+/* ---------- Changement de thème instantané ---------- */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+@media (max-width: 640px) {
+  .mq__word { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title .line > span, .hero__portrait, .hero__portrait img, .hero__badge,
+  .hero__tagline span, .hero__subtitle, .mq__star { animation: none !important; transform: none; clip-path: none; scale: 1; opacity: 1; }
+  .about-visual img { scale: 1; }
+  .footer__wordmark { letter-spacing: -0.04em; opacity: 1; translate: none; }
+}
+
+/* Le cadre de l'image « À propos » épouse la photo, pour que le rideau et l'arrondi tombent juste */
+.about-visual { justify-self: center; width: min(100%, 400px); }
+.about-visual img { width: 100%; max-width: none; }

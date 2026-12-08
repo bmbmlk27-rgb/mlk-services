@@ -5,6 +5,7 @@ import './styles/themes.css';
 import './styles/global.css';
 import './styles/animations.css';
 import { initInteractions } from './animations/interactions.js';
+import { initMotion } from './animations/motion.js';
 
 // ===== COMPOSANTS =====
 import './components/Logo3D/Logo3D.css';
@@ -35,6 +36,7 @@ import './components/Loader/Loader.css';
 
 // Styles d'interaction en dernier : ils priment sur ceux des composants
 import './styles/interactions.css';
+import './styles/motion.css';
 
 // ----- GESTION DU THÈME -----
 function initTheme() {
@@ -45,7 +47,11 @@ function initTheme() {
 function toggleTheme() {
   const current = document.documentElement.getAttribute('data-theme');
   const next = current === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
+  // Le thème bascule d'un coup, sans que chaque élément ne fasse sa propre transition
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  root.setAttribute('data-theme', next);
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
   localStorage.setItem('mlk-theme', next);
 }
 window.toggleTheme = toggleTheme;
@@ -82,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Animations et interactions modernes
+  initMotion();
   initInteractions();
 });
 

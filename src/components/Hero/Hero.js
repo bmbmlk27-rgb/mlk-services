@@ -6,8 +6,8 @@ export function createHero() {
         <div class="hero__content">
           <p class="hero__subtitle">MLK SERVICES</p>
           <h1 class="hero__title">
-            <span class="line">Étudiant passionné,</span>
-            <span class="line">à votre service.</span>
+            <span class="line"><span>Étudiant passionné,</span></span>
+            <span class="line"><span>à votre service.</span></span>
           </h1>
           <div class="hero__tagline">
             <span>CRÉEZ.</span>

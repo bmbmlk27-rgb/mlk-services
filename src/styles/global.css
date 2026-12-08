@@ -134,27 +134,6 @@ html {
     opacity: calc(var(--noise-opacity) * 0.5);
   }
 
-  /* Désactiver toutes les transitions sur mobile pour un thème instantané */
-  html,
-  body,
-  body *,
-  section,
-  footer,
-  nav,
-  a,
-  button,
-  span,
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  img {
-    transition: none !important;
-  }
-
   /* Accélérer les animations décoratives */
   .floating-cube,
   .social-orb,

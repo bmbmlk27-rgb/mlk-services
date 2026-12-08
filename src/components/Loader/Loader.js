@@ -44,6 +44,8 @@ export function initIntro() {
 
   try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
   document.documentElement.style.overflow = 'hidden';
+  // L'entrée en scène de l'accueil attend la fin du chargement
+  document.documentElement.classList.add('intro-playing');
 
   if (reduceMotion) loader.classList.add('reduced');
 
@@ -68,6 +70,8 @@ export function initIntro() {
   setTimeout(() => {
     loader.classList.add('is-done');
     document.documentElement.style.overflow = '';
+    document.documentElement.classList.remove('intro-playing');
+    window.dispatchEvent(new Event('intro:done'));
     setTimeout(() => loader.remove(), 1000);
   }, totalDelay);
 }

@@ -66,7 +66,7 @@ const REVEAL_GROUPS = [
   ['.service-section .service-content > *', 'up', 60],
   ['.service-section .service-visual', 'zoom', 0],
   ['.services-final > *', 'up', 90],
-  ['.about-visual', 'left', 0],
+  ['.about-visual', 'clip', 0],
   ['.about-content > *:not(.about-values)', 'up', 70],
   ['.about-values li', 'right', 80],
   ['.contact-info > *:not(.contact-methods)', 'up', 80],
@@ -126,7 +126,10 @@ function initScrollUI() {
   toTop.type = 'button';
   toTop.setAttribute('aria-label', 'Revenir en haut');
   toTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  toTop.addEventListener('click', () => {
+    if (window.lenis) window.lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
   document.body.appendChild(toTop);
 
   const navbar = document.querySelector('.navbar');

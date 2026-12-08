@@ -221,14 +221,6 @@
   .hero__badge--social { right: -20%; }
   .hero__badge--custom { left: -16%; }
 
-  /* Désactive les animations d'entrée pour un affichage immédiat */
-  .hero__title .line,
-  .hero__description,
-  .hero__actions,
-  .hero__visual {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
+
 
 }
