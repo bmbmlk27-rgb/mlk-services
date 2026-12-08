@@ -4,6 +4,26 @@
 // - url   : lien du site en ligne (laisser vide si pas encore en ligne)
 export const PROJECTS = [
   {
+    name: 'MLK PRONO',
+    category: 'Application web',
+    year: '2026',
+    url: 'https://mlk-prono.pages.dev/',
+    image: '/portfolio/mlk-prono.jpg',
+    description:
+      "Plateforme de prédictions sportives : football, basket, tennis, hockey et baseball. Modèle statistique maison, tickets du jour, comptes membres, espace VIP, discussion et notifications.",
+    tags: ['Node.js', 'Statistiques', 'Cloudflare', 'PWA', 'Android'],
+  },
+  {
+    name: 'Loto Ivoire 2 Carrés',
+    category: 'Application web',
+    year: '2026',
+    url: 'https://www.loto-ivoire-2-carres.com/',
+    image: '/portfolio/loto-ivoire-2-carres.jpg',
+    description:
+      "Résultats du loto de Côte d'Ivoire, du Ghana et du Bénin, repris automatiquement des sources officielles. Grille 2 carrés du jour, historique, comptes à rebours et espace administrateur.",
+    tags: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'PWA'],
+  },
+  {
     name: 'MLK Services',
     category: 'Site vitrine',
     year: '2026',
