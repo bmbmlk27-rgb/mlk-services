@@ -7,13 +7,11 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 /* ---------- 0. Textes qui apparaissent mot par mot ---------- */
 const SPLIT_TITLES = [
   '.services-title', '.service-heading', '.service-card__title', '.services-final h3',
-  '.about-title', '.about-subtitle', '.pronostics-title', '.sport-title', '.pronostics-bots h3',
-  '.promo-text h4', '.contact-title', '.footer__cta h3',
+  '.about-title', '.about-subtitle', '.portfolio-title', '.contact-title', '.footer__cta h3',
 ].join(',');
 const SPLIT_TEXTS = [
   '.services-description', '.service-text', '.service-card__text', '.services-final p',
-  '.about-text', '.pronostics-intro', '.pronostics-sport > p', '.bots-intro',
-  '.promo-text p', '.contact-text', '.footer__description',
+  '.about-text', '.portfolio-intro', '.contact-text', '.footer__description',
 ].join(',');
 
 function splitWords(el, mode) {
@@ -172,7 +170,7 @@ function initScrollSpy() {
 }
 
 /* ---------- 4. Halo lumineux qui suit le pointeur ---------- */
-const SPOTLIGHT = '.service-card, .pronostics-sport, .pronostics-bots, .contact-form, .contact-method, .growth-chart-wrap';
+const SPOTLIGHT = '.service-card, .project-card, .contact-form, .contact-method, .growth-chart-wrap';
 
 function initSpotlight() {
   document.querySelectorAll(SPOTLIGHT).forEach((el) => {

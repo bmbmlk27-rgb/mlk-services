@@ -1,0 +1,268 @@
+/* ===== PORTFOLIO SECTION ===== */
+.portfolio-section {
+  padding: var(--section-pad) 0;
+  background-color: var(--bg-secondary);
+  color: var(--text);
+}
+
+.portfolio-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* --- En-tête --- */
+.portfolio-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.portfolio-label {
+  display: inline-block;
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+}
+.portfolio-title {
+  font-family: var(--font-secondary);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin: var(--space-xs) 0;
+  color: var(--text);
+}
+.portfolio-intro {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* --- Apparition --- */
+.portfolio-header,
+.project-card,
+.portfolio-skills {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+}
+.project-card { transition-delay: calc(var(--d, 0) * 90ms), calc(var(--d, 0) * 90ms), 0s, 0s; }
+.portfolio-header.revealed,
+.project-card.revealed,
+.portfolio-skills.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Grille --- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-md);
+}
+
+/* --- Carte projet --- */
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background: var(--card-glass), var(--bg);
+  border: 1px solid var(--card-glass-border);
+  box-shadow: var(--card-glass-highlight);
+  border-radius: 1.4rem;
+  overflow: hidden;
+}
+.project-card.revealed:hover {
+  transform: translateY(-5px);
+  border-color: var(--text-muted);
+  box-shadow: var(--card-glass-highlight), var(--card-glass-shadow);
+}
+
+/* Fenêtre de navigateur */
+.project-frame {
+  display: block;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--card-glass-border);
+  background: var(--bg-tertiary);
+  color: inherit;
+  text-decoration: none;
+}
+.project-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--card-glass-border);
+  background: var(--bg-secondary);
+}
+.project-frame__bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.35;
+}
+.project-frame__bar em {
+  flex: 1;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-frame__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.project-frame__screen img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.project-card:hover .project-frame__screen img,
+.project-frame:focus-visible .project-frame__screen img {
+  transform: translateY(var(--scroll, 0));
+  transition-duration: var(--scroll-time, 4s);
+  transition-timing-function: linear;
+}
+.project-frame__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-secondary);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at 30% 20%, var(--card-glass-border), transparent 60%),
+    var(--bg-tertiary);
+}
+
+/* Texte */
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-md) 0.75rem 0.5rem;
+}
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.project-name {
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0.4rem 0 0.5rem;
+}
+.project-desc {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: var(--text-sm);
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: var(--space-sm) 0;
+  padding: 0;
+  list-style: none;
+}
+.project-tags li {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--card-glass-border);
+  background: var(--bg-tertiary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.project-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.project-link i { transition: transform 0.3s ease; }
+.project-card:hover .project-link i { transform: translateX(4px); }
+.project-link--soon { color: var(--text-muted); font-weight: 500; }
+
+/* Carte « Votre site ici » */
+.project-card--next {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 320px;
+  padding: var(--space-lg);
+  border-style: dashed;
+  color: var(--text);
+  text-decoration: none;
+}
+.project-card--next h3 {
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  margin: 0;
+}
+.project-card--next p { color: var(--text-muted); line-height: 1.6; margin: 0 0 var(--space-sm); }
+.project-next__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--card-glass-border);
+  background: var(--bg-tertiary);
+  transition: transform 0.4s ease;
+}
+.project-card--next:hover .project-next__icon { transform: rotate(90deg); }
+
+/* --- Compétences --- */
+.portfolio-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--card-glass-border);
+  background: var(--card-glass), var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.skill-chip i { color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-header, .project-card, .portfolio-skills { opacity: 1; transform: none; }
+  .project-frame__screen img { transition: none !important; }
+}

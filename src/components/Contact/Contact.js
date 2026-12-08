@@ -93,7 +93,6 @@ export default function Contact() {
                 <select id="project" name="project" class="form-input">
                   <option value="Web">Création de site web</option>
                   <option value="TikTok / Réseaux sociaux">TikTok / Réseaux sociaux</option>
-                  <option value="Pronostics / Sport">Pronostics / Sport</option>
                   <option value="Sur mesure">Sur mesure</option>
                   <option value="Autre">Autre demande</option>
                 </select>

@@ -4,7 +4,7 @@ const LINKS = [
   { href: '#hero', label: 'Accueil', icon: 'fa-house' },
   { href: '#services', label: 'Services', icon: 'fa-layer-group' },
   { href: '#about', label: 'À propos', icon: 'fa-user' },
-  { href: '#pronostics', label: 'Pronos', icon: 'fa-futbol', badge: true },
+  { href: '#portfolio', label: 'Portfolio', icon: 'fa-briefcase', badge: true },
   { href: '#contact', label: 'Contact', icon: 'fa-paper-plane' },
 ];
 

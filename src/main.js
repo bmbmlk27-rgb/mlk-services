@@ -20,8 +20,8 @@ import './components/Services/Services.css';
 import About, { initAboutAnimations } from './components/About/About.js';
 import './components/About/About.css';
 
-import Pronostics, { initPronosticsAnimations } from './components/Pronostics/Pronostics.js';
-import './components/Pronostics/Pronostics.css';
+import Portfolio, { initPortfolioAnimations } from './components/Portfolio/Portfolio.js';
+import './components/Portfolio/Portfolio.css';
 
 import Contact, { initContactForm } from './components/Contact/Contact.js';
 import './components/Contact/Contact.css';
@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     app.insertAdjacentHTML('beforeend', About());
     initAboutAnimations();
 
-    // Pronostics
-    app.insertAdjacentHTML('beforeend', Pronostics());
-    initPronosticsAnimations();
+    // Portfolio
+    app.insertAdjacentHTML('beforeend', Portfolio());
+    initPortfolioAnimations();
 
     // Contact
     app.insertAdjacentHTML('beforeend', Contact());

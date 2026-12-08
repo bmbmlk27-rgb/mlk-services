@@ -3,7 +3,6 @@ import { heroAnimation } from "./hero.js";
 import { aboutAnimation } from "./about.js";
 import { servicesAnimation } from "./services.js";
 import { portfolioAnimation } from "./portfolio.js";
-import { pronosticsAnimation } from "./pronostics.js";
 import { faqAnimation } from "./faq.js";
 import { contactAnimation } from "./contact.js";
 import { footerAnimation } from "./footer.js";
@@ -20,7 +19,6 @@ export function initAnimations() {
     aboutAnimation();
     servicesAnimation();
     portfolioAnimation();
-    pronosticsAnimation();
     faqAnimation();
     contactAnimation();
     footerAnimation();

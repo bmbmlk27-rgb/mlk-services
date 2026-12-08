@@ -38,7 +38,7 @@ export default function Footer() {
             <li><a href="#hero">Accueil</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#about">À propos</a></li>
-            <li><a href="#pronostics">Pronostics</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -49,7 +49,7 @@ export default function Footer() {
             <li><a href="#service-web">Création web</a></li>
             <li><a href="#service-social">TikTok &amp; Réseaux sociaux</a></li>
             <li><a href="#service-custom">Sur mesure</a></li>
-            <li><a href="#pronostics">Pronostics</a></li>
+            <li><a href="#portfolio">Réalisations</a></li>
           </ul>
         </div>
 
