@@ -18,11 +18,17 @@ import './components/Hero/Hero.css';
 import Services, { initServicesAnimations } from './components/Services/Services.js';
 import './components/Services/Services.css';
 
+import Process from './components/Process/Process.js';
+import './components/Process/Process.css';
+
 import About, { initAboutAnimations } from './components/About/About.js';
 import './components/About/About.css';
 
 import Portfolio, { initPortfolioAnimations } from './components/Portfolio/Portfolio.js';
 import './components/Portfolio/Portfolio.css';
+
+import Faq from './components/Faq/Faq.js';
+import './components/Faq/Faq.css';
 
 import Contact, { initContactForm } from './components/Contact/Contact.js';
 import './components/Contact/Contact.css';
@@ -37,6 +43,10 @@ import './components/Loader/Loader.css';
 // Styles d'interaction en dernier : ils priment sur ceux des composants
 import './styles/interactions.css';
 import './styles/motion.css';
+// Bouton WhatsApp en dernier : il replace le bouton « retour en haut » au-dessus de lui
+import { initWhatsAppFloat } from './components/WhatsAppFloat/WhatsAppFloat.js';
+import './components/WhatsAppFloat/WhatsAppFloat.css';
+import { addStructuredData } from './seo.js';
 
 // ----- GESTION DU THÈME -----
 function initTheme() {
@@ -71,6 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
     app.insertAdjacentHTML('beforeend', Services());
     initServicesAnimations();
 
+    // Comment ça marche
+    app.insertAdjacentHTML('beforeend', Process());
+
     // À propos
     app.insertAdjacentHTML('beforeend', About());
     initAboutAnimations();
@@ -78,6 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Portfolio
     app.insertAdjacentHTML('beforeend', Portfolio());
     initPortfolioAnimations();
+
+    // Questions fréquentes
+    app.insertAdjacentHTML('beforeend', Faq());
 
     // Contact
     app.insertAdjacentHTML('beforeend', Contact());
@@ -90,6 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Animations et interactions modernes
   initMotion();
   initInteractions();
+  initWhatsAppFloat();
+  addStructuredData();
 });
 
 // ----- HMR VITE -----

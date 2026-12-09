@@ -356,6 +356,20 @@ select.form-input option {
 .form-status.is-error { color: #ff4757; }
 .form-status a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Note de confidentialité sous le bouton */
+.form-privacy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+.form-privacy i { margin-top: 0.2em; font-size: 0.8em; }
+
 /* Piège à robots : hors de l'écran, jamais visible */
 .form-hp {
   position: absolute;

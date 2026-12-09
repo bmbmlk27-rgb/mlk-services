@@ -71,7 +71,13 @@ function initRollButtons() {
 }
 
 /* ---------- 4. Numéros de section éditoriaux ---------- */
-const KICKERS = [['.services-label', '01'], ['.about-label', '02'], ['.portfolio-label', '03']];
+const KICKERS = [
+  ['.services-label', '01'],
+  ['.process-label', '02'],
+  ['.about-label', '03'],
+  ['.portfolio-label', '04'],
+  ['.faq-label', '05'],
+];
 
 function initKickers() {
   const io = new IntersectionObserver((entries) => {

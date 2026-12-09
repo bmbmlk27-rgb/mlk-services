@@ -109,6 +109,10 @@ export default function Contact() {
               <i class="submit-btn__icon fa-solid fa-paper-plane"></i>
             </button>
             <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-privacy">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              Vos informations servent uniquement à vous répondre. Elles ne sont ni vendues ni partagées.
+            </p>
           </form>
         </div>
       </div>

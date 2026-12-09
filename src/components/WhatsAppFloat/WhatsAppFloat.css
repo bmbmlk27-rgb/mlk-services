@@ -1,0 +1,62 @@
+/* ===== BOUTON WHATSAPP FLOTTANT ===== */
+/* Vert WhatsApp : reconnu de tous au premier regard */
+.wa-float {
+  position: fixed;
+  right: 1.2rem;
+  bottom: calc(1.2rem + var(--safe-bottom));
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.25rem 0.8rem 1rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #062a12;
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 2px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.wa-float.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.wa-float:hover {
+  color: #062a12;
+  box-shadow: 0 14px 36px rgba(37, 211, 102, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+.wa-float:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+.wa-float i { font-size: 1.5rem; }
+.wa-float__text--short { display: none; }
+
+/* Le bouton « retour en haut » se place au-dessus */
+.to-top { bottom: calc(5.4rem + var(--safe-bottom)); }
+
+/* Mobile : au-dessus de la barre de navigation du bas, texte court */
+@media (max-width: 768px) {
+  .wa-float {
+    right: 1rem;
+    bottom: calc(6rem + var(--safe-bottom));
+    padding: 0.7rem 1rem 0.7rem 0.85rem;
+    font-size: 0.95rem;
+  }
+  .wa-float i { font-size: 1.35rem; }
+  .wa-float__text { display: none; }
+  .wa-float__text--short { display: inline; }
+  .to-top { bottom: calc(10rem + var(--safe-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { transition: opacity 0.2s ease; transform: none; }
+}

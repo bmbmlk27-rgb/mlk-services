@@ -1,0 +1,136 @@
+/* ===== COMMENT ÇA MARCHE ===== */
+.process-page {
+  padding: var(--section-pad) 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.process-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.process-intro {
+  max-width: 720px;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+.process-label,
+.faq-label {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.process-title,
+.faq-title {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-secondary);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+/* Texte d'accompagnement : plus grand et plus contrasté que d'habitude, pour être lu */
+.process-description {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+}
+
+/* ---------- Les 4 étapes ---------- */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--bg-tertiary), var(--bg-secondary));
+}
+/* Trait qui relie les étapes sur ordinateur */
+.process-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 3.1rem;
+  right: calc(var(--space-md) * -1);
+  width: var(--space-md);
+  height: 1px;
+  background: var(--border);
+}
+.process-step__num {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.3rem;
+  font-family: var(--font-secondary);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-muted);
+  opacity: 0.6;
+}
+.process-step__icon {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: var(--button-primary-text);
+  background: var(--button-primary-bg);
+}
+.process-step__title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+.process-step__text {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+}
+
+.process-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+/* Texte lu par les lecteurs d'écran seulement */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-step::after { display: none; }
+}
+@media (max-width: 600px) {
+  .process-steps { grid-template-columns: 1fr; }
+  .process-intro { margin-bottom: var(--space-lg); }
+}

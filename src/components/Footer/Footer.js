@@ -38,8 +38,10 @@ export default function Footer() {
           <ul class="footer__links">
             <li><a href="#hero">Accueil</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="#etapes">Comment ça marche</a></li>
             <li><a href="#about">À propos</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
