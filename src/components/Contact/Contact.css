@@ -352,6 +352,18 @@ select.form-input option {
   margin: 0.2rem 0 0.2rem;
 }
 .form-status:empty { display: none; }
+.form-status.is-success { color: #2ecc71; }
+.form-status.is-error { color: #ff4757; }
+.form-status a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Piège à robots : hors de l'écran, jamais visible */
+.form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {

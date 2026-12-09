@@ -1,4 +1,5 @@
 import { Logo3D } from '../Logo3D/Logo3D.js';
+import { CONTACT, whatsappLink } from '../../config/contact.js';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -12,7 +13,7 @@ export default function Footer() {
         </div>
         <div class="footer__cta-actions">
           <a href="#contact" class="footer__btn footer__btn--primary">Demander un devis <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="https://wa.me/2250787913032" target="_blank" rel="noopener" class="footer__btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="${whatsappLink()}" target="_blank" rel="noopener" class="footer__btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
         </div>
       </div>
 
@@ -28,7 +29,7 @@ export default function Footer() {
             <a href="https://tiktok.com/@mlkservices" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
             <a href="https://instagram.com/mlkservices" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://t.me/MLKprono225" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-            <a href="https://wa.me/2250787913032" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="${whatsappLink()}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
 
@@ -56,8 +57,8 @@ export default function Footer() {
         <div class="footer__column">
           <h4>Contact</h4>
           <ul class="footer__links footer__links--contact">
-            <li><a href="mailto:bmbmlk27@gmail.com"><span class="footer__ico"><i class="fa-regular fa-envelope"></i></span> bmbmlk27@gmail.com</a></li>
-            <li><a href="tel:+2250787913032"><span class="footer__ico"><i class="fa-solid fa-phone"></i></span> +225 07 87 91 30 32</a></li>
+            <li><a href="mailto:${CONTACT.email}"><span class="footer__ico"><i class="fa-regular fa-envelope"></i></span> ${CONTACT.email}</a></li>
+            <li><a href="tel:${CONTACT.phone}"><span class="footer__ico"><i class="fa-solid fa-phone"></i></span> ${CONTACT.phoneDisplay}</a></li>
             <li><span class="footer__ico"><i class="fa-solid fa-location-dot"></i></span> Abidjan, Côte d'Ivoire</li>
           </ul>
         </div>
