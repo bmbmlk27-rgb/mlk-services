@@ -77,6 +77,7 @@ const REVEAL_GROUPS = [
   ['.about-values li', 'right', 80],
   ['.contact-info > *:not(.contact-methods)', 'up', 80],
   ['.contact-method', 'up', 80],
+  ['.contact-social', 'up', 0],
   ['.contact-form', 'zoom', 0],
   ['.footer__brand, .footer__column', 'up', 90],
 ];

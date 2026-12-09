@@ -64,6 +64,24 @@ export default function Contact() {
               ${arrow}
             </a>
           </div>
+
+          <div class="contact-social">
+            <p class="contact-social__title">Suivez MLK Services</p>
+            <div class="contact-social__links">
+              <a href="${CONTACT.tiktok}" target="_blank" rel="noopener" class="contact-social__link">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                <span><strong>TikTok</strong> ${CONTACT.tiktokHandle}</span>
+              </a>
+              <a href="${CONTACT.instagram}" target="_blank" rel="noopener" class="contact-social__link">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                <span><strong>Instagram</strong> ${CONTACT.instagramHandle}</span>
+              </a>
+              <a href="${CONTACT.telegram}" target="_blank" rel="noopener" class="contact-social__link">
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+                <span><strong>Telegram</strong> ${CONTACT.telegramHandle}</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <!-- Colonne droite : formulaire -->

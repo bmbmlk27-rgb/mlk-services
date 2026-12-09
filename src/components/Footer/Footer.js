@@ -26,9 +26,9 @@ export default function Footer() {
             Solutions digitales modernes pour développer votre présence en ligne, votre visibilité et vos projets.
           </p>
           <div class="footer__social">
-            <a href="https://tiktok.com/@mlkservices" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            <a href="https://instagram.com/mlkservices" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://t.me/MLKprono225" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="${CONTACT.tiktok}" target="_blank" rel="noopener" aria-label="TikTok ${CONTACT.tiktokHandle}"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="${CONTACT.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${CONTACT.instagramHandle}"><i class="fa-brands fa-instagram"></i></a>
+            <a href="${CONTACT.telegram}" target="_blank" rel="noopener" aria-label="Telegram ${CONTACT.telegramHandle}"><i class="fa-brands fa-telegram"></i></a>
             <a href="${whatsappLink()}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>

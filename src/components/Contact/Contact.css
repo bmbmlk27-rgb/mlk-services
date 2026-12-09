@@ -356,6 +356,41 @@ select.form-input option {
 .form-status.is-error { color: #ff4757; }
 .form-status a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Réseaux sociaux sous les moyens de contact : texte clair, pas seulement une icône */
+.contact-social { margin-top: var(--space-md); }
+.contact-social__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-secondary);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+}
+.contact-social__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.contact-social__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.contact-social__link i { font-size: 1.2rem; }
+.contact-social__link strong { font-weight: 700; margin-right: 0.25rem; }
+.contact-social__link:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
 /* Note de confidentialité sous le bouton */
 .form-privacy {
   display: flex;

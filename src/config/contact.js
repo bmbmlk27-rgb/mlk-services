@@ -7,6 +7,12 @@ export const CONTACT = {
   phoneDisplay: '+225 05 07 64 60 50', // format affiché
   whatsapp: 'https://wa.me/2250507646050',
   whatsappMessage: 'Bonjour MLK Services, je vous contacte depuis votre site.',
+  tiktok: 'https://www.tiktok.com/@mlk.services7',
+  tiktokHandle: '@mlk.services7',
+  instagram: 'https://www.instagram.com/mlk_service/',
+  instagramHandle: '@mlk_service',
+  telegram: 'https://t.me/Mlk270',
+  telegramHandle: '@Mlk270',
 };
 
 // Identifiants EmailJS (https://dashboard.emailjs.com/admin).

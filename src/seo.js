@@ -15,6 +15,8 @@ export function addStructuredData() {
     areaServed: 'Côte d’Ivoire',
     address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' },
     paymentAccepted: 'Wave, Orange Money, MTN MoMo',
+    // Comptes officiels : Google les relie à l'entreprise
+    sameAs: [CONTACT.tiktok, CONTACT.instagram, CONTACT.telegram],
     ...(site && { url: `${site}/`, image: `${site}/og-image.png` }),
   };
   const script = document.createElement('script');
