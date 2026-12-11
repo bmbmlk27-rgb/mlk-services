@@ -24,6 +24,16 @@ export const PROJECTS = [
     tags: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'PWA'],
   },
   {
+    name: 'Action ou Vérité 18+',
+    category: 'Jeu web & mobile',
+    year: '2026',
+    url: 'https://action-ou-verite.web.app/',
+    image: '/portfolio/action-ou-verite.jpg',
+    description:
+      "Jeu de soirée pour adultes, jouable hors ligne : plus de 300 Actions et Vérités, modes Classique et Roulette, mini-jeux, classement et bibliothèque de cartes. Jeu en ligne par salons avec discussion, comptes et panel admin.",
+    tags: ['React', 'TypeScript', 'Firebase', 'PWA', 'Android'],
+  },
+  {
     name: 'MLK Services',
     category: 'Site vitrine',
     year: '2026',
